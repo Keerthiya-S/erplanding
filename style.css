@@ -1,0 +1,192 @@
+:root {
+    --primary-grad: linear-gradient(135deg, #eab0fc 0%, #8d3aec 100%);
+    --page-grad: radial-gradient(circle at top right, #eec5f8, #ffffff);
+    --font-main: 'Inter', sans-serif;
+}
+
+/* Base */
+html, body {
+    min-height: 100%;
+}
+
+body {
+    font-family: var(--font-main);
+    color: #1a1a1a;
+    background: var(--page-grad);
+    overflow-x: hidden;
+}
+#typewriter-line1,
+#typewriter-line2 {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+@keyframes blink {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0; }
+}
+
+/* Typography */
+.fw-extrabold { font-weight: 800; }
+.gradient-text {
+    background: var(--primary-grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Navbar – Glass Effect */
+.navbar {
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 1.2rem 0;
+    
+}
+
+.navbar-brand span { color: #8d3aec; }
+
+/* Navbar menu container */
+.navbar-nav {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(141, 58, 236, 0.25);
+    border-radius: 50px;
+    padding: 6px 10px;
+    gap: 6px;
+    display: flex;
+    flex-direction: row; /* horizontal by default */
+}
+
+/* Nav links as buttons */
+.navbar-nav .nav-link {
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-weight: 500;
+    color: #1a1a1a;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+}
+
+/* Hover effect */
+.navbar-nav .nav-link:hover {
+    background: rgba(141, 58, 236, 0.12);
+    color: #8d3aec;
+}
+
+/* Ensure buttons wrap and stay full-width on small screens */
+.d-flex.flex-wrap .btn {
+    flex: 0 0 auto;   /* Grow/shrink flexibly */
+}
+
+/* Optional: smaller padding for very small screens */
+@media (max-width: 575px) {
+    .d-flex.flex-wrap .btn {
+        padding-left: 2rem;
+        padding-right: 2rem;
+        font-size: 0.95rem; /* slightly smaller text */
+    }
+}
+
+
+/* Optional: small spacing for mobile */
+@media (max-width: 991px) {
+  .navbar-nav li.nav-item.d-lg-none {
+    margin-top: 10px;
+  }
+}
+
+/* Fix for mobile collapse */
+@media (max-width: 991px) {
+    .navbar-nav {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 10px;
+        background: rgba(255,255,255,0.85);
+        padding: 10px;
+        border-radius: 16px;
+        border: 1px solid rgba(141,58,236,0.25);
+    }
+
+    .navbar-nav .nav-link {
+        text-align: center;
+    }
+}
+
+/* Hero Section */
+.hero-section {
+    padding: 80px 15px 60px; /* mobile-friendly padding */
+    background: transparent; /* inherits body gradient */
+}
+
+/* Badge */
+.badge {
+    background-color: #f3e8ff;
+    color: #8d3aec;
+    font-size: 0.9rem;
+}
+
+/* Buttons */
+.btn-primary {
+    background: var(--primary-grad);
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(141, 58, 236, 0.2);
+}
+
+/* Dashboard Preview */
+.dashboard-preview {
+    background: var(--primary-grad);
+    border-radius: 24px;
+    padding: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.dashboard-inner {
+    background: #ffffff;
+    border-radius: 16px;
+    height: 500px;
+    width: 100%;
+}
+.dashboard-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Feature Cards */
+.feature-card {
+    background: #ffffff;
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    border-color: #eab0fc !important;
+    transform: translateY(-5px);
+}
+
+/* Icons */
+.icon-box {
+    font-size: 2rem;
+    background: #f8f0ff;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+}
+
+/* Make feature cards responsive */
+@media (max-width: 767px) {
+    .feature-card {
+        text-align: center;
+    }
+}
